@@ -1,0 +1,100 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .dashboard-container {
+        background-color: rgba(255, 255, 255, 0.92);
+        margin: 60px auto;
+        padding: 40px 30px;
+        max-width: 960px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        text-align: center;
+    }
+
+    h1.display-4 {
+        color: #003366;
+        font-weight: 700;
+        margin-bottom: 30px;
+    }
+
+    .alert {
+        font-size: 1.1rem;
+        font-weight: 500;
+    }
+
+    .card {
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        margin: 20px auto;
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+    .card-body {
+        padding: 25px;
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 10px 25px;
+        border-radius: 8px;
+    }
+</style>
+
+<div class="container dashboard-container">
+    <h1 class="display-4">Welcome to Dashboard</h1>
+
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="alert alert-info mt-4" style="font-size: 1.15rem; font-weight: 600;">
+            You are an <strong style="color: #004085;">Administrator</strong> of <strong>SAGARDHAKAL_SMS</strong>. <br />
+            You can manage both <strong>Students</strong> and <strong>Courses</strong> from here.
+        </div>
+
+
+    }
+    else if (User.IsInRole("Student"))
+    {
+        <div class="alert alert-success mt-4" style="font-size: 1.15rem; font-weight: 600;">
+            You are a <strong style="color: #155724;">Student</strong> of <strong>SAGARDHAKAL_SMS</strong>.<br />
+            You can only view your <strong>student details</strong>.
+        </div>
+
+    }
+
+    <div class="row mt-5">
+        <div class="col-md-6">
+            <div class="card border-primary">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">Students</h5>
+                    <p class="card-text">Manage Student records in the system.</p>
+                    <a asp-controller="Student" asp-action="Index" class="btn btn-primary">Go to Students</a>
+                </div>
+            </div>
+        </div>
+
+        @if (User.IsInRole("Admin"))
+        {
+            <div class="col-md-6">
+                <div class="card border-success">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Courses</h5>
+                        <p class="card-text">Manage Course information in the system.</p>
+                        <a asp-controller="Course" asp-action="Index" class="btn btn-success">Go to Courses</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

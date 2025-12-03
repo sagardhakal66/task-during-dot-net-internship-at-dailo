@@ -1,0 +1,58 @@
+﻿@model SAGARDHAKALASSIGNMENT_SMS.Models.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<h1 style="text-align: center; color: #333; font-family: 'Arial', sans-serif; font-weight: bold; letter-spacing: 1px; font-size: 2rem;">Login</h1>
+
+<hr style="width: 60%; margin: 0 auto; border-top: 3px solid #007bff; border-radius: 5px;" />
+
+<div class="row justify-content-center" style="padding: 50px 0;">
+    <div class="col-md-6 col-lg-4">
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" autocomplete="off"
+              style="background-color: #ffffff; padding: 30px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger" style="font-size: 14px; margin-bottom: 15px; font-family: 'Arial', sans-serif;"></div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label asp-for="Email" class="control-label" style="font-weight: bold; color: #333; font-size: 16px; font-family: 'Arial', sans-serif;"></label>
+                <input asp-for="Email" class="form-control" autocomplete="off"
+                       style="padding: 12px 15px; border: none; border-radius: 8px; font-size: 14px; background-color: #f5f5f5; transition: all 0.3s ease-in-out;"
+                       placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="text-danger" style="font-size: 14px;"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label asp-for="Password" class="control-label" style="font-weight: bold; color: #333; font-size: 16px; font-family: 'Arial', sans-serif;"></label>
+                <input asp-for="Password" class="form-control" type="password" autocomplete="new-password"
+                       style="padding: 12px 15px; border: none; border-radius: 8px; font-size: 14px; background-color: #f5f5f5; transition: all 0.3s ease-in-out;"
+                       placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="text-danger" style="font-size: 14px;"></span>
+            </div>
+
+            <div class="form-group form-check" style="margin-bottom: 20px;">
+                <label class="form-check-label" style="font-size: 14px; color: #555;">
+                    <input class="form-check-input" asp-for="RememberMe" />
+                    @Html.DisplayNameFor(model => model.RememberMe)
+                </label>
+            </div>
+
+            <div class="form-group mt-3" style="text-align: center;">
+                <input type="submit" value="Login" class="btn btn-primary"
+                       style="width: 100%; padding: 12px; font-size: 16px; border-radius: 8px; background-color: #007bff; border: none; cursor: pointer; transition: background-color 0.3s ease-in-out;" />
+
+                <a asp-action="Register" class="btn btn-secondary"
+                   style="display: block; margin-top: 15px; padding: 12px; border-radius: 8px; background-color: #6c757d; color: white; font-size: 16px; text-decoration: none; text-align: center; transition: background-color 0.3s ease-in-out;">
+                    Don't have an account? Register
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

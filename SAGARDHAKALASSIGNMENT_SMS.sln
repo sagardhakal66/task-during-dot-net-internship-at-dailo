@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35825.156 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SAGARDHAKALASSIGNMENT_SMS", "SAGARDHAKALASSIGNMENT_SMS\SAGARDHAKALASSIGNMENT_SMS.csproj", "{88B0F705-AC34-44B3-88F6-CF34C8E71DDE}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{88B0F705-AC34-44B3-88F6-CF34C8E71DDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{88B0F705-AC34-44B3-88F6-CF34C8E71DDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{88B0F705-AC34-44B3-88F6-CF34C8E71DDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{88B0F705-AC34-44B3-88F6-CF34C8E71DDE}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {60150830-B48D-439F-9444-96247991BC54}
+	EndGlobalSection
+EndGlobal
